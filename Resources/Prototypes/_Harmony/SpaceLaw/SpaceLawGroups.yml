@@ -1,0 +1,58 @@
+﻿- type: spaceLawGroup
+  id: Evasion
+  color: '#593a4e'
+  tags:
+  - FailureToComply
+  - BreachOfArrest
+  - BreachOfCustody
+  - RefusalOfMentalShielding
+
+- type: spaceLawGroup
+  id: Possession
+  color: '#2f3832'
+  tags:
+  - PossessionSubstance
+  - PossessionGear
+  - PossessionWeaponry
+  - PossessionTerror
+
+- type: spaceLawGroup
+  id: Heist
+  color: '#2e422e'
+  tags:
+  - PettyTheft
+  - GrandTheft
+
+- type: spaceLawGroup
+  id: Destruction
+  color: '#453a59'
+  tags:
+  - Vandalism
+  - DamageOfProperty
+  - MassDestruction
+
+- type: spaceLawGroup
+  id: Trespass
+  color: '#59563a'
+  tags:
+  - Trespass
+  - SecureTrespass
+
+- type: spaceLawGroup
+  id: Violence
+  color: '#4d2e2e'
+  tags:
+  - Endangerment
+  - Assault
+  - AttemptedMurder
+  - PreventionOfRevival
+  - Manslaughter
+  - Murder
+  - MassMurder
+
+- type: spaceLawGroup
+  id: Riot
+  color: '#3b4354'
+  tags:
+  - Disturbance
+  - Rioting

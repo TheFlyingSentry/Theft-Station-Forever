@@ -1,6 +1,8 @@
+using Content.Shared._Harmony.SpaceLaw;
 using Content.Shared.Access.Components;
 using Content.Shared.Access.Systems;
 using Content.Shared.CCVar;
+using Content.Shared.CrewManifest;
 using Content.Shared.Database;
 using Content.Shared.Examine;
 using Content.Shared.Lock;
@@ -10,6 +12,7 @@ using Content.Shared.Storage.Components;
 using Content.Shared.Storage.EntitySystems;
 using Content.Shared.Verbs;
 using Robust.Shared.Configuration;
+using Robust.Shared.Serialization;
 using Robust.Shared.Timing;
 
 namespace Content.Shared.Security.Systems;
@@ -254,6 +257,16 @@ public abstract partial class SharedGenpopSystem : EntitySystem
     }
 
     protected virtual void CreateId(Entity<GenpopLockerComponent> ent, string name, float sentence, string crime)
+    {
+
+    }
+
+    public sealed class SpaceLawEntries
+    {
+        public SpaceLawEntry[] Entries = Array.Empty<SpaceLawEntry>();
+    }
+
+    public sealed class SpaceLawEntry
     {
 
     }

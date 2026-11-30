@@ -1,0 +1,136 @@
+﻿# Organized by row then severity
+# When adding impact to a law state why it's there
+
+- type: spaceLaw
+  id: AnimalCruelty
+  row: 0
+  severity: Minor
+
+- type: spaceLaw
+  id: FailureToComply
+  row: 0
+  severity: Moderate
+
+- type: spaceLaw
+  id: BreachOfArrest
+  row: 0
+  severity: Major
+
+- type: spaceLaw
+  id: BreachOfCustody
+  row: 0
+  severity: Extreme
+
+- type: spaceLaw
+  id: RefusalOfMentalShielding
+  row: 0
+  severity: Capital
+  impact: High # VERY rare should rarely ever be used and to prevent sec using it as a 'gotcha'
+
+- type: spaceLaw
+  id: PossessionSubstance
+  row: 1
+  severity: Minor
+
+- type: spaceLaw
+  id: PossessionGear
+  row: 1
+  severity: Moderate
+
+- type: spaceLaw
+  id: PossessionWeaponry
+  row: 1
+  severity: Major
+
+- type: spaceLaw
+  id: PossessionTerror
+  row: 1
+  severity: Extreme
+  impact: High # Odds are it's misused when Mass Destruction or Possession: Weaponry is more applicable
+
+- type: spaceLaw
+  id: PettyTheft
+  row: 2
+  severity: Minor
+
+- type: spaceLaw
+  id: GrandTheft
+  row: 2
+  severity: Major
+
+- type: spaceLaw
+  id: Kidnapping
+  row: 2
+  severity: Extreme
+  impact: Medium # VERY rare but typically used correctly
+
+- type: spaceLaw
+  id: Vandalism
+  row: 3
+  severity: Minor
+
+- type: spaceLaw
+  id: DamageOfProperty
+  row: 3
+  severity: Moderate
+
+- type: spaceLaw
+  id: MassDestruction
+  row: 3
+  severity: Major
+
+- type: spaceLaw
+  id: Trespass
+  row: 4
+  severity: Minor
+
+- type: spaceLaw
+  id: SecureTrespass
+  row: 4
+  severity: Major
+
+- type: spaceLaw
+  id: Endangerment
+  row: 5
+  severity: Moderate
+
+- type: spaceLaw
+  id: Assault
+  row: 5
+  severity: Major
+
+- type: spaceLaw
+  id: AttemptedMurder
+  row: 5
+  severity: Extreme
+
+- type: spaceLaw
+  id: PreventionOfRevival
+  row: 5
+  severity: Capital
+  impact: High # Unrevivable does NOT mean it's PoR.
+
+- type: spaceLaw
+  id: Manslaughter
+  row: 6
+  severity: Major
+
+- type: spaceLaw
+  id: Murder
+  row: 6
+  severity: Extreme
+
+- type: spaceLaw
+  id: MassMurder
+  row: 6
+  severity: Capital
+
+- type: spaceLaw
+  id: Disturbance
+  row: 7
+  severity: Minor
+
+- type: spaceLaw
+  id: Rioting
+  row: 7
+  severity: Major
