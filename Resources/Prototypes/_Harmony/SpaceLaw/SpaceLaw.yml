@@ -3,134 +3,273 @@
 
 - type: spaceLaw
   id: AnimalCruelty
+  name: space-law-name-animal-cruelty
+  desc: space-law-desc-animal-cruelty
+  note:  space-law-note-animal-cruelty
   row: 0
   severity: Minor
 
 - type: spaceLaw
   id: FailureToComply
+  name: space-law-name-failure-to-comply
+  desc: space-law-desc-failure-to-comply
+  note: space-law-note-failure-to-comply
+  group: Evasion
   row: 0
   severity: Moderate
 
 - type: spaceLaw
   id: BreachOfArrest
+  name: space-law-name-breach-of-arrest
+  desc: space-law-desc-breach-of-arrest
+  note: space-law-note-breach-of-arrest
+  group: Evasion
   row: 0
   severity: Major
 
 - type: spaceLaw
   id: BreachOfCustody
+  name: space-law-name-breach-of-custody
+  desc: space-law-desc-breach-of-custody
+  note: space-law-note-breach-of-custody
+  group: Evasion
   row: 0
   severity: Extreme
 
 - type: spaceLaw
   id: RefusalOfMentalShielding
+  name: space-law-name-refusal-of-mental-shielding
+  desc: space-law-desc-refusal-of-mental-
+  note: space-law-note-refusal-of-mental-shielding
+  group: Evasion
   row: 0
   severity: Capital
   impact: High # VERY rare should rarely ever be used and to prevent sec using it as a 'gotcha'
 
 - type: spaceLaw
   id: PossessionSubstance
+  name: space-law-name-possession-substance
+  desc: space-law-desc-possession-substance
+  note: space-law-note-possession-substance
+  group: Possession
   row: 1
   severity: Minor
 
 - type: spaceLaw
   id: PossessionGear
+  name: space-law-name-possession-gear
+  desc: space-law-desc-possession-gear
+  note: space-law-note-possession-gear
+  group: Possession
   row: 1
   severity: Moderate
 
 - type: spaceLaw
   id: PossessionWeaponry
+  name: space-law-name-possession-weaponry
+  desc: space-law-desc-possession-weaponry
+  note: space-law-note-possession-weaponry
+  group: Possession
   row: 1
   severity: Major
 
 - type: spaceLaw
   id: PossessionTerror
+  name: space-law-name-possession-terror
+  desc: space-law-desc-possession-terror
+  note: space-law-note-possession-terror
+  group: Possession
   row: 1
   severity: Extreme
   impact: High # Odds are it's misused when Mass Destruction or Possession: Weaponry is more applicable
 
 - type: spaceLaw
   id: PettyTheft
+  name: space-law-name-petty-theft
+  desc: space-law-desc-petty-theft
+  note: space-law-note-petty-theft
+  group: Heist
   row: 2
   severity: Minor
 
 - type: spaceLaw
   id: GrandTheft
+  name: space-law-name-grand-theft
+  desc: space-law-desc-grand-theft
+  note: space-law-note-grand-theft
+  group: Heist
   row: 2
   severity: Major
 
 - type: spaceLaw
   id: Kidnapping
+  name: space-law-name-kidnapping
+  desc: space-law-desc-kidnapping
+  note: space-law-note-kidnapping
   row: 2
   severity: Extreme
   impact: Medium # VERY rare but typically used correctly
 
 - type: spaceLaw
   id: Vandalism
+  name: space-law-name-vandalism
+  desc: space-law-desc-vandalism
+  note: space-law-note-vandalism
+  group: Destruction
   row: 3
   severity: Minor
 
 - type: spaceLaw
   id: DamageOfProperty
+  name: space-law-name-damage-of-property
+  desc: space-law-desc-damage-of-property
+  note: space-law-note-damage-of-property
+  group: Destruction
   row: 3
   severity: Moderate
 
 - type: spaceLaw
   id: MassDestruction
+  name: space-law-name-mass-destruction
+  desc: space-law-desc-mass-destruction
+  note: space-law-note-mass-destruction
+  group: Destruction
   row: 3
   severity: Major
 
 - type: spaceLaw
   id: Trespass
+  name: space-law-name-trespass
+  desc: space-law-desc-trespass
+  note: space-law-note-trespass
+  group: Trespass
   row: 4
   severity: Minor
 
 - type: spaceLaw
   id: SecureTrespass
+  name: space-law-name-secure-trespass
+  desc: space-law-desc-secure-trespass
+  note: space-law-note-secure-trespass
+  group: Trespass
   row: 4
   severity: Major
 
 - type: spaceLaw
   id: Endangerment
+  name: space-law-name-endangerment
+  desc: space-law-desc-endangerment
+  note: space-law-note-endangerment
+  group: Violence
   row: 5
   severity: Moderate
 
 - type: spaceLaw
   id: Assault
+  name: space-law-name-assault
+  desc: space-law-desc-assault
+  note: space-law-note-assault
+  group: Violence
   row: 5
   severity: Major
 
 - type: spaceLaw
   id: AttemptedMurder
+  name: space-law-name-attempted-murder
+  desc: space-law-desc-attempted-murder
+  note: space-law-note-attempted-murder
+  group: Violence
   row: 5
   severity: Extreme
 
 - type: spaceLaw
   id: PreventionOfRevival
+  name: space-law-name-prevention-of-revival
+  desc: space-law-desc-prevention-of-revival
+  note: space-law-note-prevention-of-revival
+  group: Violence
   row: 5
   severity: Capital
   impact: High # Unrevivable does NOT mean it's PoR.
 
 - type: spaceLaw
   id: Manslaughter
+  name: space-law-name-manslaughter
+  desc: space-law-desc-manslaughter
+  note: space-law-note-manslaughter
+  group: Violence
   row: 6
   severity: Major
 
 - type: spaceLaw
   id: Murder
+  name: space-law-name-murder
+  desc: space-law-desc-murder
+  note: space-law-note-murder
+  group: Violence
   row: 6
   severity: Extreme
 
 - type: spaceLaw
   id: MassMurder
+  name: space-law-name-mass-murder
+  desc: space-law-desc-mass-murder
+  note: space-law-note-mass-murder
+  group: Violence
   row: 6
   severity: Capital
 
 - type: spaceLaw
   id: Disturbance
+  name: space-law-name-disturbance
+  desc: space-law-desc-disturbance
+  note: space-law-note-disturbance
+  group: Riot
   row: 7
   severity: Minor
 
 - type: spaceLaw
   id: Rioting
+  name: space-law-name-rioting
+  desc: space-law-desc-rioting
+  note: space-law-note-rioting
+  group: Riot
   row: 7
   severity: Major
+
+# Space Law Groups
+
+- type: spaceLawGroup
+  id: Evasion
+  name: space-law-group-name-evasion
+  color: '#593a4e'
+
+- type: spaceLawGroup
+  id: Possession
+  name: space-law-group-name-possession
+  color: '#2f3832'
+
+- type: spaceLawGroup
+  id: Heist
+  name: space-law-group-name-heist
+  color: '#2e422e'
+
+- type: spaceLawGroup
+  id: Destruction
+  name: space-law-group-name-destruction
+  color: '#453a59'
+
+- type: spaceLawGroup
+  id: Trespass
+  name: space-law-group-name-trespass
+  color: '#59563a'
+
+- type: spaceLawGroup
+  id: Violence
+  name: space-law-group-name-violence
+  color: '#4d2e2e'
+
+- type: spaceLawGroup
+  id: Riot
+  name: space-law-group-name-riot
+  color: '#3b4354'

@@ -1,10 +1,15 @@
+using System.ComponentModel.DataAnnotations;
+using System.Net;
+using Content.Shared._Harmony.SpaceLaw;
 using Content.Shared.Security.Components;
 using JetBrains.Annotations;
+using Robust.Shared.Configuration;
+using Robust.Shared.Prototypes;
 
 namespace Content.Client.Security.Ui;
 
 [UsedImplicitly]
-public sealed class GenpopLockerBoundUserInterface(EntityUid owner, Enum uiKey) : BoundUserInterface(owner, uiKey)
+public sealed partial class GenpopLockerBoundUserInterface(EntityUid owner, Enum uiKey) : BoundUserInterface(owner, uiKey)
 {
     private GenpopLockerMenu? _menu;
 
@@ -12,7 +17,8 @@ public sealed class GenpopLockerBoundUserInterface(EntityUid owner, Enum uiKey) 
     {
         base.Open();
 
-        _menu = new(Owner, EntMan);
+        var dependencies = IoCManager.Instance!;
+        _menu = new(Owner, EntMan, dependencies.Resolve<IPrototypeManager>());
 
         _menu.OnConfigurationComplete += (name, time, crime) =>
         {

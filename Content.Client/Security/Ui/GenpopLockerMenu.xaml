@@ -1,19 +1,19 @@
 <controls:FancyWindow
     xmlns="https://spacestation14.io"
     xmlns:controls="clr-namespace:Content.Client.UserInterface.Controls"
-    xmlns:ui="clr-namespace:Content.Client.Security.Ui"
-    MinSize="1010 520"
-    SetSize="1010 520">
-    <BoxContainer Orientation="Vertical" VerticalExpand="True" HorizontalExpand="True" Margin="10 5 10 10">
-        <TableContainer Columns="2">
-            <BoxContainer HorizontalExpand="True" MinWidth="600">
-                <ScrollContainer HorizontalExpand="True" VerticalExpand="True">
-                    <ui:SpaceLawListing Name="SpaceLawListing" Orientation="Vertical" HorizontalExpand="True">
-                        <Label Text="{Loc 'crew-manifest-no-valid-station'}" HorizontalExpand="True" />
-                    </ui:SpaceLawListing>
+    xmlns:gfx="clr-namespace:Robust.Client.Graphics;assembly=Robust.Client"
+    MinSize="1080 520"
+    SetSize="980 520">
+    <BoxContainer Orientation="Horizontal" VerticalExpand="True" HorizontalExpand="True" Margin="10 5 10 10">
+        <BoxContainer Orientation="Horizontal" HorizontalExpand="True">
+            <PanelContainer StyleClasses="BackgroundDark" MinWidth="712" VerticalExpand="True" Margin="0 0 5 0">
+                <ScrollContainer HorizontalExpand="True" HScrollEnabled="False">
+                    <GridContainer Name="SpaceLawGrid" Columns="5" HorizontalExpand="True" HorizontalAlignment="Center"/>
                 </ScrollContainer>
-            </BoxContainer>
-            <BoxContainer Orientation="Vertical" VerticalAlignment="Top" VerticalExpand="True" HorizontalExpand="True" Margin="20 0">
+            </PanelContainer>
+        </BoxContainer>
+        <BoxContainer>
+            <BoxContainer Orientation="Vertical" VerticalAlignment="Top" VerticalExpand="True" HorizontalExpand="True" Margin="5 0">
                 <RichTextLabel Name="NameLabel"/>
                 <LineEdit Name="NameEdit"/>
                 <Control MinWidth="5"/>
@@ -22,11 +22,10 @@
                 <Control MinWidth="5"/>
                 <RichTextLabel Name="CrimeLabel"/>
                 <LineEdit Name="CrimeEdit"/>
+                <BoxContainer VerticalExpand="True" VerticalAlignment="Bottom" HorizontalAlignment="Right">
+                    <Button Name="DoneButton" Text="{Loc 'genpop-locket-ui-button-done'}" Disabled="True"/>
+                </BoxContainer>
             </BoxContainer>
-        </TableContainer>
-        <Control VerticalExpand="True"/>
-        <BoxContainer VerticalExpand="True" VerticalAlignment="Bottom" HorizontalAlignment="Right">
-            <Button Name="DoneButton" Text="{Loc 'genpop-locket-ui-button-done'}" Disabled="True"/>
         </BoxContainer>
     </BoxContainer>
 </controls:FancyWindow>

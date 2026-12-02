@@ -1,4 +1,5 @@
 ﻿using Content.Shared.Database;
+using Content.Shared.Tools.Components;
 using Robust.Shared.Prototypes;
 
 namespace Content.Shared._Harmony.SpaceLaw;
@@ -8,6 +9,18 @@ public sealed partial class SpaceLawPrototype : IPrototype
 {
     [IdDataField]
     public string ID { get; private set; }
+
+    [DataField]
+    public LocId? Name { get; private set; }
+
+    [DataField]
+    public LocId? Desc { get; private set; }
+
+    [DataField]
+    public LocId? Note { get; private set; }
+
+    [DataField]
+    public ProtoId<SpaceLawGroupPrototype>? Group { get; set; }
 
     /// <summary>
     /// What row this law should appear on, There's no 'max' row as it grabs the num of rows to generate from the highest
@@ -30,7 +43,7 @@ public sealed partial class SpaceLawPrototype : IPrototype
 
     public enum LawSeverity : byte
     {
-        Minor,
+        Minor = 1,
         Moderate,
         Major,
         Extreme,
