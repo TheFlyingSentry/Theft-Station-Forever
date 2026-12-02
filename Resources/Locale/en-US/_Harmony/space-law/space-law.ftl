@@ -1,7 +1,7 @@
 ﻿
 # Space Law Notation
-space-mlaw-base-notation = {$severity}-{$row}
-space-mlaw-zero-notation = {$severity}-0{$row}
+space-law-base-notation = {$severity}-{$row}
+space-law-zero-notation = {$severity}-0{$row}
 
 # SPACE LAWS:
 # Seperated by row then ordered by severity
@@ -49,7 +49,7 @@ space-law-note-petty-theft = The difference between petty theft and grand theft 
 space-law-name-grand-theft = Grand Theft
 space-law-desc-grand-theft = To take critical or irreplaceable property of another individual or organization without consent.
 space-law-note-grand-theft = The difference between petty theft and grand theft is based on how crucial the stolen item is, this mostly is
-                                     used for the theft of command staff items, things like door remotes, hardsuits, jetpacks, and unreplaceable
+                                     used for the theft of command staff items, things like door remotes, hardsuits, jetpacks, and irreplaceable
                                      machine parts.
 space-law-name-kidnapping = Kidnapping
 space-law-desc-kidnapping = To unlawfully restrain, transport, control or confine a sapient being against that individual’s will.
@@ -109,10 +109,10 @@ space-law-note-rioting = Crimes like damage of property or battery are expected 
 
 # Space Law Groups
 
-space-mlaw-group-name-evasion = Evasion
-space-mlaw-group-name-possession = Possession
-space-mlaw-group-name-heist = Heist
-space-mlaw-group-name-destruction = Destruction
-space-mlaw-group-name-trespass = Trespass
-space-mlaw-group-name-violence = Violence
-space-mlaw-group-name-riot = Riot
+space-law-group-name-evasion = Evasion
+space-law-group-name-possession = Possession
+space-law-group-name-heist = Heist
+space-law-group-name-destruction = Destruction
+space-law-group-name-trespass = Trespass
+space-law-group-name-violence = Violence
+space-law-group-name-riot = Riot
