@@ -10,14 +10,15 @@ public sealed partial class SpaceLawPrototype : IPrototype
     [IdDataField]
     public string ID { get; private set; }
 
+    // I don't like this. Someone will probably ask this to be changed, I don't doubt it, but for now this is OK
     [DataField]
-    public LocId? Name { get; private set; }
+    public LocId Name { get; private set; }
 
     [DataField]
-    public LocId? Desc { get; private set; }
+    public LocId Desc { get; private set; }
 
     [DataField]
-    public LocId? Note { get; private set; }
+    public LocId Note { get; private set; }
 
     [DataField]
     public ProtoId<SpaceLawGroupPrototype>? Group { get; set; }

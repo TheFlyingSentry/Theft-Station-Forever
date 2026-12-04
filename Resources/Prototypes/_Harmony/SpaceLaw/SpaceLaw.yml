@@ -39,7 +39,7 @@
 - type: spaceLaw
   id: RefusalOfMentalShielding
   name: space-law-name-refusal-of-mental-shielding
-  desc: space-law-desc-refusal-of-mental-
+  desc: space-law-desc-refusal-of-mental-shielding
   note: space-law-note-refusal-of-mental-shielding
   group: Evasion
   row: 0

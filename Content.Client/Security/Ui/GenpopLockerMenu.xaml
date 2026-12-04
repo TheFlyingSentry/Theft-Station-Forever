@@ -8,7 +8,7 @@
         <BoxContainer Orientation="Horizontal" HorizontalExpand="True">
             <PanelContainer StyleClasses="BackgroundDark" MinWidth="712" VerticalExpand="True" Margin="0 0 5 0">
                 <ScrollContainer HorizontalExpand="True" HScrollEnabled="False">
-                    <GridContainer Name="SpaceLawGrid" Columns="5" HorizontalExpand="True" HorizontalAlignment="Center"/>
+                    <Control Name="SpaceLawControlContainer" HorizontalExpand="True" HorizontalAlignment="Center"/>
                 </ScrollContainer>
             </PanelContainer>
         </BoxContainer>

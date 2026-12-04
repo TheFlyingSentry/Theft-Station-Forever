@@ -11,14 +11,15 @@ namespace Content.Client.Security.Ui;
 [UsedImplicitly]
 public sealed partial class GenpopLockerBoundUserInterface(EntityUid owner, Enum uiKey) : BoundUserInterface(owner, uiKey)
 {
+    [Dependency] private IPrototypeManager _prototypeManager = null!;
+
     private GenpopLockerMenu? _menu;
 
     protected override void Open()
     {
         base.Open();
 
-        var dependencies = IoCManager.Instance!;
-        _menu = new(Owner, EntMan, dependencies.Resolve<IPrototypeManager>());
+        _menu = new (Owner, EntMan);
 
         _menu.OnConfigurationComplete += (name, time, crime) =>
         {
@@ -28,6 +29,7 @@ public sealed partial class GenpopLockerBoundUserInterface(EntityUid owner, Enum
 
         _menu.OnClose += Close;
         _menu.OpenCentered();
+        Reset();
     }
 
     protected override void Dispose(bool disposing)
@@ -37,6 +39,19 @@ public sealed partial class GenpopLockerBoundUserInterface(EntityUid owner, Enum
             return;
         _menu?.Orphan();
         _menu = null;
+    }
+
+    private void Reset()
+    {
+        List<ProtoId<SpaceLawPrototype>> spaceLaws = new();
+
+        foreach (var spaceLaw in _prototypeManager.EnumeratePrototypes<SpaceLawPrototype>())
+        {
+            spaceLaws.Add(spaceLaw.ID);
+        }
+
+        spaceLaws.Sort();
+        _menu?.Reset(spaceLaws, _prototypeManager);
     }
 }
 
