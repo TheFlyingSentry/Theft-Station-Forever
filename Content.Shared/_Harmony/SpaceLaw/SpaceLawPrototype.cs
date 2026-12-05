@@ -24,12 +24,15 @@ public sealed partial class SpaceLawPrototype : IPrototype
     public ProtoId<SpaceLawGroupPrototype>? Group { get; set; }
 
     /// <summary>
-    /// What row this law should appear on, There's no 'max' row as it grabs the num of rows to generate from the highest
-    /// TODO: Integration test/basic code that checks/removes empty rows
+    /// Which row this law should be on
     /// </summary>
     [DataField(required: true)]
     public int Row { get; set; }
 
+    /// <summary>
+    ///  What column this law should go on
+    ///  TODO: Add a check for multiple laws in the same cell
+    /// </summary>
     [DataField(required: true)]
     public LawSeverity Severity { get; set; }
 
@@ -49,5 +52,16 @@ public sealed partial class SpaceLawPrototype : IPrototype
         Major,
         Extreme,
         Capital,
+    }
+
+    public string GetNotation()
+    {
+        var notation = Row < 10
+            ? "space-law-zero-notation"
+            : "space-law-base-notation";
+
+        return Loc.GetString(notation,
+            ("severity", (int)Severity),
+            ("row", Row.ToString()));
     }
 }

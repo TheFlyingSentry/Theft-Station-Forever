@@ -21,7 +21,9 @@
                 <LineEdit Name="SentenceEdit"/>
                 <Control MinWidth="5"/>
                 <RichTextLabel Name="CrimeLabel"/>
-                <LineEdit Name="CrimeEdit"/>
+                <PanelContainer  StyleClasses="PanelDropTarget" MinHeight="34">
+                    <WrapContainer Name="CrimeEdit" Margin="2.5"/>
+                </PanelContainer>
                 <BoxContainer VerticalExpand="True" VerticalAlignment="Bottom" HorizontalAlignment="Right">
                     <Button Name="DoneButton" Text="{Loc 'genpop-locket-ui-button-done'}" Disabled="True"/>
                 </BoxContainer>

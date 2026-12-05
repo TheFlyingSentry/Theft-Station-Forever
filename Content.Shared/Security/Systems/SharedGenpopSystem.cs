@@ -49,8 +49,7 @@ public abstract partial class SharedGenpopSystem : EntitySystem
     {
         // validation.
         if (string.IsNullOrWhiteSpace(args.Name) || args.Name.Length > _maxIdJobLength ||
-            args.Sentence < 0 ||
-            string.IsNullOrWhiteSpace(args.Crime) || args.Crime.Length > GenpopLockerComponent.MaxCrimeLength)
+            args.Sentence < 0)
         {
             return;
         }
@@ -65,7 +64,7 @@ public abstract partial class SharedGenpopSystem : EntitySystem
         _lock.Lock(ent.Owner, args.Actor);
         _entityStorage.CloseStorage(ent.Owner, args.Actor);
 
-        CreateId(ent, args.Name, args.Sentence, args.Crime);
+        CreateId(ent, args.Name, args.Sentence);
     }
 
     private void OnCloseAttempt(Entity<GenpopLockerComponent> ent, ref StorageCloseAttemptEvent args)
@@ -256,7 +255,7 @@ public abstract partial class SharedGenpopSystem : EntitySystem
         return expireTime + MetaDataSystem.GetPauseTime(ent.Owner) - Timing.CurTime;
     }
 
-    protected virtual void CreateId(Entity<GenpopLockerComponent> ent, string name, float sentence, string crime)
+    protected virtual void CreateId(Entity<GenpopLockerComponent> ent, string name, float sentence)
     {
 
     }

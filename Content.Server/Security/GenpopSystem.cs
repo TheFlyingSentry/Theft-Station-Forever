@@ -7,7 +7,7 @@ namespace Content.Server.Security;
 public sealed class GenpopSystem : SharedGenpopSystem
 {
     private const float GenpopIDEjectDistanceFromWall = 1f;
-    protected override void CreateId(Entity<GenpopLockerComponent> ent, string name, float sentence, string crime)
+    protected override void CreateId(Entity<GenpopLockerComponent> ent, string name, float sentence)
     {
         // Default to prisoner locker coordinates for ID spawn
         var xform = Transform(ent);
@@ -24,7 +24,7 @@ public sealed class GenpopSystem : SharedGenpopSystem
 
         if (TryComp<GenpopIdCardComponent>(uid, out var id))
         {
-            id.Crime = crime;
+            id.Crime = "meow";
             id.SentenceDuration = TimeSpan.FromMinutes(sentence);
             Dirty(uid, id);
         }

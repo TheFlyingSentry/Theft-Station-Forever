@@ -24,10 +24,12 @@ namespace Content.Client.Security.Ui;
 public sealed partial class GenpopLockerMenu : FancyWindow
 {
     [Dependency] private IConfigurationManager _cfgManager = default!;
+    [Dependency] private IPrototypeManager _prototypeManager = null!;
 
-    private readonly SpaceLawControl _buttonsList = new();
+    private readonly SpaceLawControl _buttonsGrid = new();
 
-    public event Action<string, float, string>? OnConfigurationComplete;
+    public event Action<string, float>? OnConfigurationComplete;
+    public event Action<List<ProtoId<SpaceLawPrototype>>>? OnSpaceLawsChanged;
 
     public GenpopLockerMenu(EntityUid owner, IEntityManager entMan)
     {
@@ -36,27 +38,28 @@ public sealed partial class GenpopLockerMenu : FancyWindow
 
         Title = entMan.GetComponent<MetaDataComponent>(owner).EntityName;
 
-        SpaceLawControlContainer.AddChild(_buttonsList);
+        SpaceLawControlContainer.AddChild(_buttonsGrid);
 
         NameLabel.SetMarkup(Loc.GetString("genpop-locker-ui-label-name"));
         SentenceLabel.SetMarkup(Loc.GetString("genpop-locker-ui-label-sentence"));
         CrimeLabel.SetMarkup(Loc.GetString("genpop-locker-ui-label-crime"));
 
         SentenceEdit.Text = "5";
-        CrimeEdit.Text = Loc.GetString("genpop-prisoner-id-crime-default");
+        //CrimeEdit.Text = Loc.GetString("genpop-prisoner-id-crime-default");
 
         var maxIdJobLength = _cfgManager.GetCVar(CCVars.MaxIdJobLength);
         NameEdit.IsValid = val => !string.IsNullOrWhiteSpace(val) && val.Length <= maxIdJobLength;
         SentenceEdit.IsValid = val => float.TryParse(val, out var f) && f >= 0;
-        CrimeEdit.IsValid = val => !string.IsNullOrWhiteSpace(val) && val.Length <= GenpopLockerComponent.MaxCrimeLength;
+        //CrimeEdit.IsValid = val => !string.IsNullOrWhiteSpace(val) && val.Length <= GenpopLockerComponent.MaxCrimeLength;
 
         NameEdit.OnTextChanged += _ => OnTextEdit();
         SentenceEdit.OnTextChanged += _ => OnTextEdit();
-        CrimeEdit.OnTextChanged += _ => OnTextEdit();
+        //CrimeEdit.OnTextChanged += _ => OnTextEdit();
+        OnSpaceLawsChanged += _ => LawsSelected();
 
         DoneButton.OnPressed += _ =>
         {
-            OnConfigurationComplete?.Invoke(NameEdit.Text, float.Parse(SentenceEdit.Text), CrimeEdit.Text);
+            OnConfigurationComplete?.Invoke(NameEdit.Text, float.Parse(SentenceEdit.Text));
         };
     }
 
@@ -64,12 +67,90 @@ public sealed partial class GenpopLockerMenu : FancyWindow
     {
         DoneButton.Disabled = string.IsNullOrWhiteSpace(NameEdit.Text) ||
                               !float.TryParse(SentenceEdit.Text, out var sentence) ||
-                              sentence < 0 ||
-                              string.IsNullOrWhiteSpace(CrimeEdit.Text);
+                              sentence < 0;
+        //string.IsNullOrWhiteSpace(CrimeEdit.Text);
     }
 
     internal void Reset(List<ProtoId<SpaceLawPrototype>> spaceLaws, IPrototypeManager protoMan)
     {
-        _buttonsList.Populate(spaceLaws, protoMan);
+        _buttonsGrid.Columns = 5; // TODO: CVAR CVAR
+        _buttonsGrid.Populate(spaceLaws, protoMan);
+
+        foreach (var button in _buttonsGrid.ButtonsGrid)
+        {
+            button.Value.OnPressed += _ => OnSpaceLawsChanged?.Invoke(_buttonsGrid.ButtonsGrid.Where(x => x.Value.Pressed).Select(x => x.Key).ToList());
+        }
+    }
+
+    private void LawsSelected()
+    {
+        var selectedLaws = new List<SpaceLawPrototype>();
+
+        foreach (var law in _buttonsGrid.ButtonsGrid.Where(x => x.Value.Pressed))
+        {
+            if (!_prototypeManager.TryIndex(law.Key, out var protoId))
+                continue;
+            selectedLaws.Add(protoId);
+        }
+        CrimeEdit.DisposeAllChildren();
+
+        if (selectedLaws.Count == 0)
+        {
+            CrimeEdit.AddChild(new Label(){Text = Loc.GetString("genpop-prisoner-id-crime-default")});
+            return;
+        }
+
+        for (var i = 0; i < selectedLaws.Count; i++)
+        {
+            var law = selectedLaws.OrderByDescending(x => x.Severity).ElementAt(i);
+
+            var label = CreateSpaceLawLabel(law);
+            CrimeEdit.AddChild(label);
+
+            var commaBox = CreateCommaBox(); // Evil way to make lists but it's good lookin so who cares
+            if(i != selectedLaws.Count - 1)
+                CrimeEdit.AddChild(commaBox);
+        }
+    }
+
+    private ContainerButton CreateSpaceLawLabel(SpaceLawPrototype law)
+    {
+        var panel = new ContainerButton
+        {
+            Name = law.GetNotation(),
+            ToolTip = Loc.GetString(law.Name),
+            MuteSounds = true // Hacky solution just to get tooltips to work, despite it being an option on labels and panels it doesn't seem to work.
+        };
+        panel.AddChild(new PanelContainer
+        {
+            Margin = new Thickness(1),
+            PanelOverride = new StyleBoxFlat
+            {
+                BorderColor = Color.Gray,
+                BackgroundColor = Color.Transparent,
+                BorderThickness = new Thickness(1),
+            }
+        });
+        panel.AddChild(new RichTextLabel
+        {
+            Name = Loc.GetString(law.Name),
+            Text = law.GetNotation(),
+        });
+
+        return panel;
+    }
+
+    private PanelContainer CreateCommaBox()
+    {
+        var comma = new PanelContainer
+        {
+            Name = "commaBox",
+        };
+        comma.AddChild(new Label
+        {
+            Name = "comma",
+            Text = ", "
+        });
+        return comma;
     }
 }

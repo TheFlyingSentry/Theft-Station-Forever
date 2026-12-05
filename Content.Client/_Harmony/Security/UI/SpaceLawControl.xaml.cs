@@ -1,5 +1,6 @@
 ﻿using System.Linq;
 using System.Numerics;
+using Content.Client.UserInterface.Controls;
 using Content.Shared._Harmony.SpaceLaw;
 using Robust.Client.Graphics;
 using Robust.Client.ResourceManagement;
@@ -14,7 +15,7 @@ public sealed partial class SpaceLawControl : GridContainer
 {
     [Dependency] private IResourceCache _cache = default!;
 
-    private readonly Dictionary<ProtoId<SpaceLawPrototype>, ContainerButton> _buttonList = new();
+    internal readonly Dictionary<ProtoId<SpaceLawPrototype>, ContainerButton> ButtonsGrid = new();
 
     public SpaceLawControl()
     {
@@ -70,7 +71,7 @@ public sealed partial class SpaceLawControl : GridContainer
         {
             var button = CreateSpaceLawButton(spaceLawButton, protoManager);
             if(spaceLawButton != null)
-                _buttonList.Add(spaceLawButton, button);
+                ButtonsGrid.Add(spaceLawButton, button);
             AddChild(button);
         }
     }
@@ -96,13 +97,8 @@ public sealed partial class SpaceLawControl : GridContainer
                 MinSize = minsize,
                 HorizontalAlignment = HAlignment.Center,
                 Margin = new Thickness(1),
-                ToolTip = Loc.GetString(spaceLaw.Desc)
+                ToolTip = Loc.GetString(spaceLaw.Desc),
             };
-
-            var spaceLawCode = spaceLaw.Row < 10
-                ? "space-law-zero-notation"
-                : "space-law-base-notation";
-
 
             button.AddChild(new PanelContainer
             {
@@ -127,9 +123,7 @@ public sealed partial class SpaceLawControl : GridContainer
 
                     new Label
                     {
-                        Text = Loc.GetString(spaceLawCode,
-                            ("severity", (int)spaceLaw.Severity),
-                            ("row", spaceLaw.Row.ToString())),
+                        Text = spaceLaw.GetNotation(),
                         HorizontalAlignment = HAlignment.Right,
                         VerticalAlignment = VAlignment.Bottom,
                         FontColorOverride = Color.Gray,

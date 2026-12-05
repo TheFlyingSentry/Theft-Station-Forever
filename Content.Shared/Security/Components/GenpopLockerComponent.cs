@@ -30,13 +30,11 @@ public sealed class GenpopLockerIdConfiguredMessage : BoundUserInterfaceMessage
 {
     public string Name;
     public float Sentence;
-    public string Crime;
 
-    public GenpopLockerIdConfiguredMessage(string name, float sentence, string crime)
+    public GenpopLockerIdConfiguredMessage(string name, float sentence)
     {
         Name = name;
         Sentence = sentence;
-        Crime = crime;
     }
 }
 

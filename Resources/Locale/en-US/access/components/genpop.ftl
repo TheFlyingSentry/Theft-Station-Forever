@@ -20,7 +20,7 @@ genpop-locker-desc-used = It's a secure locker for an inmate's personal belongin
 
 genpop-locker-ui-label-name = [bold]Convict Name:[/bold]
 genpop-locker-ui-label-sentence = [bold]Sentence length in minutes:[/bold] [color=gray](0 for perma)[/color]
-genpop-locker-ui-label-crime = [bold]Crime:[/bold]
+genpop-locker-ui-label-crime = [bold]Crimes:[/bold]
 genpop-locket-ui-button-done = Done
 
 genpop-locker-action-end-early = End Sentence Early
