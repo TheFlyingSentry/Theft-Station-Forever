@@ -155,7 +155,7 @@
       - !type:HealthChange
         damage:
           types:
-            Heat: 0.05
+            Heat: 0.25 # Harmony Change: 0.05 -> 0.25
       - !type:PopupMessage
         type: Local
         visualType: Large
